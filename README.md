@@ -1,4 +1,4 @@
-# 블라인드 오목 V4.1 베타
+# 블라인드 오목 V4.2 베타
 기존 V3.3 오프라인 게임과 복기 유지. 온라인은 별도 화면이며 인터넷 필요.
 1. Firebase Realtime Database > 규칙에서 database.rules.json 내용을 붙여넣고 게시. 기존 데이터가 있다면 먼저 백업. 테스트 전용 규칙이며 참가자의 직접 데이터 변조까지 막지 못함.
 2. GitHub 기존 main 루트에 index.html, online.html, online.js, sw.js, manifest.json, icon-192.png, icon-512.png, README.md 업로드. database.rules.json은 Firebase에만 적용.
@@ -8,3 +8,5 @@
 검증 범위: JS 문법, 순수 게임 로직, ZIP 무결성. 실제 Firebase 규칙 및 온라인 통신은 미검증. 공개 경쟁전용 아님. 참가자가 개발자 도구로 돌 소유권을 확인하거나 게임 데이터를 변경할 수 있음. 방 자동 삭제 미구현. 무료 한도 확인 필요.
 
 V4.1: 브랜드 변경, 온라인 화점 및 돌 디자인, 기존 착수음 복원. 기존 Firebase 규칙이 게시되어 있다면 다시 게시할 필요 없음. 저장소 키와 Firebase 프로젝트는 유지.
+
+V4.2: 인증/SDK 오류와 이전 방 복원 오류 분리, 새 방 생성 가능 유지, 온라인 파일 캐시 우회. 기존 Firebase 규칙 변경 불필요. 실제 서버 연결은 미검증.
