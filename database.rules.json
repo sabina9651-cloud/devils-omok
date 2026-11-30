@@ -1,0 +1,19 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": "auth != null && data.exists() && (data.child('p0').val() === auth.uid || data.child('p1').val() === auth.uid || !data.child('p1').exists())",
+        ".write": "auth != null && newData.exists() && $room.matches(/^[a-f0-9]{32}$/) && ((!data.exists() && newData.child('p0').val() === auth.uid && !newData.child('p1').exists()) || (data.exists() && (data.child('p0').val() === auth.uid || data.child('p1').val() === auth.uid) && newData.child('p0').val() === data.child('p0').val() && newData.child('p1').val() === data.child('p1').val()))",
+        ".validate": "newData.hasChildren(['p0','n0','first','score0','score1','draws','game']) && newData.child('p0').isString() && newData.child('n0').isString() && (!newData.child('p1').exists() || (newData.child('p1').isString() && newData.child('n1').isString()))",
+        "p1": {
+          ".write": "auth != null && root.child('rooms').child($room).child('p0').exists() && !data.exists() && newData.val() === auth.uid && root.child('rooms').child($room).child('p0').val() !== auth.uid"
+        },
+        "n1": {
+          ".write": "auth != null && root.child('rooms').child($room).child('p0').exists() && !root.child('rooms').child($room).child('p1').exists() && newData.isString()"
+        }
+      }
+    }
+  }
+}
